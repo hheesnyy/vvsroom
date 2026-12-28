@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vv's room</title>
+  <link rel="stylesheet" href="vvsroom.css" />
+</head>
+<body>
+
+  <!-- 頂部導覽列 -->
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="#" class="logo">:: vv's room</a>
+      <a href="#" class="nav-link active">Explore</a>
+      <a href="#" class="nav-link">Sequence</a>
+      <a href="#" class="nav-link">Archive</a>
+    </div>
+
+    <div class="search-bar">
+      <span>⌕</span>
+      <input type="text" placeholder="black, velvet, last kiss..." />
+      <button class="color-dot-btn" title="Filter by color"></button>
+    </div>
+
+    <div class="nav-right">
+      <button class="btn-ghost">Log in</button>
+      <button class="btn-primary">+ Add</button>
+    </div>
+  </header>
+
+  <!-- 次導覽與切換標籤 -->
+  <div class="sub-header">
+    <h1 class="page-title">black</h1>
+    <div class="tab-group">
+      <button class="tab-btn active">Elements</button>
+      <button class="tab-btn">Collections</button>
+      <button class="tab-btn">Profiles</button>
+    </div>
+    <div class="toolbar-icons">
+      <button class="icon-btn" title="Sort">⇅</button>
+      <button class="icon-btn" title="Filter">⛭</button>
+    </div>
+  </div>
+
+  <!-- 瀑布流內容區 -->
+  <main class="masonry-container" id="grid">
+    <div class="grid-item">
+      <div style="height: 340px; background: #1a1a1a;"></div>
+      <div class="item-overlay">
+        <div class="item-caption">秋末</div>
+        <div class="item-song">♪ Mariah Carey — Last Kiss</div>
+      </div>
+    </div>
+    <div class="grid-item">
+      <div style="height: 240px; background: #e8e6e1;"></div>
+      <div class="item-overlay">
+        <div class="item-caption">6:39</div>
+        <div class="item-song">♪ Frank Ocean — Close to You</div>
+      </div>
+    </div>
+    <div class="grid-item">
+      <div style="height: 390px; background: #2d2926;"></div>
+      <div class="item-overlay">
+        <div class="item-caption">that means i'm free</div>
+        <div class="item-song">♪ Sade — Please Send Me Someone</div>
+      </div>
+    </div>
+    <div class="grid-item">
+      <div style="height: 290px; background: #5a5d5c;"></div>
+      <div class="item-overlay">
+        <div class="item-caption">plus, if it's meant to be,</div>
+        <div class="item-song">♪ SZA — Open Arms</div>
+      </div>
+    </div>
+    <div class="grid-item">
+      <div style="height: 360px; background: #111111;"></div>
+      <div class="item-overlay">
+        <div class="item-caption">finals week or my final week</div>
+        <div class="item-song">♪ Ciara — Body Party</div>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
