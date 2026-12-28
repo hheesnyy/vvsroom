@@ -20,18 +20,18 @@
     <div class="search-bar">
       <span>⌕</span>
       <input type="text" placeholder="black, velvet, last kiss..." />
-      <button class="color-dot-btn" title="Filter by color"></button>
+      <button class="color-dot-btn" id="openMoodBtn" title="How's your day?"></button>
     </div>
 
     <div class="nav-right">
-      <button class="btn-ghost">Log in</button>
+      <button class="btn-ghost" id="authBtn">Log in</button>
       <button class="btn-primary">+ Add</button>
     </div>
   </header>
 
   <!-- 次導覽與切換標籤 -->
   <div class="sub-header">
-    <h1 class="page-title">black</h1>
+    <h1 class="page-title" id="pageTitle">black</h1>
     <div class="tab-group">
       <button class="tab-btn active">Elements</button>
       <button class="tab-btn">Collections</button>
@@ -81,6 +81,162 @@
       </div>
     </div>
   </main>
+
+  <!-- ===== 彈窗 1：登入頁面 ===== -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>welcome to vv's room</h2>
+        <p>enter anything for now — we'll remember you.</p>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <input type="text" id="usernameInput" placeholder="username or email..." required />
+        <input type="password" id="passwordInput" placeholder="password (optional for now)" />
+        <button type="submit" class="btn-primary full-width">Continue</button>
+      </form>
+
+      <div class="divider"><span>or later with</span></div>
+
+      <div class="social-btns">
+        <button type="button" class="btn-outline full-width" onclick="alert('之後會接 Google 登入！')">Continue with Google</button>
+        <button type="button" class="btn-outline full-width" onclick="alert('之後會接 Apple 登入！')">Continue with Apple</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 彈窗 2：How's your day? 六色心情色卡 ===== -->
+  <div class="modal-backdrop" id="moodModal">
+    <div class="modal-card mood-card">
+      <button class="modal-close" id="closeMoodBtn" title="Close">✕</button>
+      <div class="modal-header">
+        <h2>How's your day?</h2>
+        <p>pick a shade that feels like today.</p>
+      </div>
+
+      <div class="swatch-grid">
+        <button class="swatch-item" data-color="#5b7c99" data-label="blue">
+          <div class="swatch-box" style="background: #5b7c99;"></div>
+          <span>blue</span>
+        </button>
+        <button class="swatch-item" data-color="#a8c3b8" data-label="mint">
+          <div class="swatch-box" style="background: #a8c3b8;"></div>
+          <span>薄荷綠</span>
+        </button>
+        <button class="swatch-item" data-color="#6b2737" data-label="burgundy">
+          <div class="swatch-box" style="background: #6b2737;"></div>
+          <span>酒紅色</span>
+        </button>
+        <button class="swatch-item" data-color="#8e8e93" data-label="grey">
+          <div class="swatch-box" style="background: #8e8e93;"></div>
+          <span>灰色</span>
+        </button>
+        <button class="swatch-item" data-color="#d99b52" data-label="amber">
+          <div class="swatch-box" style="background: #d99b52;"></div>
+          <span>橘黃色</span>
+        </button>
+        <button class="swatch-item" data-color="#556b52" data-label="green">
+          <div class="swatch-box" style="background: #556b52;"></div>
+          <span>綠色</span>
+        </button>
+      </div>
+
+      <input type="text" id="moodNote" class="mood-note-input" placeholder="a quiet note or song for today..." />
+      <button type="button" class="btn-primary full-width" id="saveMoodBtn">Save today's mood</button>
+    </div>
+  </div>
+
+  <script>
+    const loginModal = document.getElementById('loginModal');
+    const moodModal = document.getElementById('moodModal');
+    const authBtn = document.getElementById('authBtn');
+    const loginForm = document.getElementById('loginForm');
+    const usernameInput = document.getElementById('usernameInput');
+    const pageTitle = document.getElementById('pageTitle');
+    const swatchItems = document.querySelectorAll('.swatch-item');
+    const saveMoodBtn = document.getElementById('saveMoodBtn');
+    const openMoodBtn = document.getElementById('openMoodBtn');
+    const closeMoodBtn = document.getElementById('closeMoodBtn');
+
+    let selectedMood = null;
+
+    // 1. 檢查是否已經記住帳號
+    function checkAuth() {
+      const savedUser = localStorage.getItem('vvsroom_user');
+      if (savedUser) {
+        authBtn.textContent = savedUser;
+        loginModal.classList.remove('active');
+      } else {
+        authBtn.textContent = 'Log in';
+        loginModal.classList.add('active');
+      }
+    }
+
+    // 2. 送出登入（先隨便打，記在瀏覽器）
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = usernameInput.value.trim();
+      if (!name) return;
+      localStorage.setItem('vvsroom_user', name);
+      checkAuth();
+      // 登入後直接跳出 How's your day?
+      setTimeout(() => moodModal.classList.add('active'), 250);
+    });
+
+    // 3. 點右上角按鈕（未登入→開登入窗；已登入→詢問是否登出）
+    authBtn.addEventListener('click', () => {
+      const savedUser = localStorage.getItem('vvsroom_user');
+      if (savedUser) {
+        if (confirm(`要登出 ${savedUser} 嗎？`)) {
+          localStorage.removeItem('vvsroom_user');
+          checkAuth();
+        }
+      } else {
+        loginModal.classList.add('active');
+      }
+    });
+
+    // 4. 開啟／關閉 How's your day? 視窗
+    openMoodBtn.addEventListener('click', () => moodModal.classList.add('active'));
+    closeMoodBtn.addEventListener('click', () => moodModal.classList.remove('active'));
+    moodModal.addEventListener('click', (e) => {
+      if (e.target === moodModal) moodModal.classList.remove('active');
+    });
+
+    // 5. 選擇六個色卡
+    swatchItems.forEach((item) => {
+      item.addEventListener('click', () => {
+        swatchItems.forEach((el) => el.classList.remove('selected'));
+        item.classList.add('selected');
+        selectedMood = {
+          label: item.dataset.label,
+          color: item.dataset.color
+        };
+      });
+    });
+
+    // 6. 儲存今天的心情色卡
+    saveMoodBtn.addEventListener('click', () => {
+      if (!selectedMood) {
+        alert('先選一個今天的顏色吧！');
+        return;
+      }
+      const note = document.getElementById('moodNote').value.trim();
+      localStorage.setItem('vvsroom_today_mood', JSON.stringify({ ...selectedMood, note }));
+      pageTitle.textContent = selectedMood.label;
+      pageTitle.style.color = selectedMood.color;
+      moodModal.classList.remove('active');
+    });
+
+    // 初始化
+    checkAuth();
+    const savedMood = localStorage.getItem('vvsroom_today_mood');
+    if (savedMood) {
+      const parsed = JSON.parse(savedMood);
+      pageTitle.textContent = parsed.label;
+      pageTitle.style.color = parsed.color;
+    }
+  </script>
 
 </body>
 </html>
