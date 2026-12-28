@@ -263,6 +263,31 @@
       pageTitle.textContent = parsed.label;
       pageTitle.style.color = parsed.color;
     }
+    // ===== Step 1: 懸浮底部膠囊導覽列互動 =====
+    const fnavBtns = document.querySelectorAll('.fnav-btn[data-view]');
+    fnavBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        fnavBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const view = btn.dataset.view;
+        // 先讓「愛心」直接對應原本的只看收藏篩選，「搜尋」自動聚焦到搜尋框
+        if (view === 'search') {
+          document.querySelector('.search-bar input')?.focus();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (view === 'likes') {
+          filterSavedOnly = true;
+          applySaveFilter();
+        } else if (view === 'home') {
+          filterSavedOnly = false;
+          applySaveFilter();
+        }
+      });
+    });
+
+    // + 按鈕先連動到 Step 2 會做好的底部抽屜
+    document.getElementById('fnavAddBtn')?.addEventListener('click', () => {
+      document.getElementById('addPopover')?.classList.toggle('active');
+    });
   </script>
 
 </body>
