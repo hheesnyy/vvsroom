@@ -400,3 +400,76 @@ body {
   margin-bottom: 14px;
   text-align: center;
 }
+/* ===== 懸浮 5-icon 底部膠囊導覽列 ===== */
+.floating-nav {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  border-radius: 9999px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.1);
+  z-index: 200;
+}
+
+.fnav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #888888;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.fnav-btn svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fnav-btn:hover {
+  background: #f4f4f4;
+  color: #111111;
+}
+
+.fnav-btn.active {
+  background: #111111;
+  color: #ffffff;
+}
+
+.fnav-btn:active {
+  transform: scale(0.92);
+}
+
+.fnav-add {
+  background: #f4f4f4;
+  color: #111111;
+}
+
+/* 避免底部內容被懸浮膠囊擋住 */
+.masonry-container {
+  padding-bottom: 110px;
+}
+
+/* 有底部懸浮膠囊後，隱藏手機版舊的貼底工具列避免重疊 */
+@media (max-width: 600px) {
+  .side-rail {
+    display: none;
+  }
+}
