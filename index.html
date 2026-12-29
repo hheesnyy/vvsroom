@@ -168,11 +168,30 @@
     </div>
   </div>
 
-  <!-- 改用 type="module" 就能直接 import js/storage.js -->
-  <script type="module">
-    import { Storage } from './js/storage.js';
+  <!-- ===== 彈窗 3：+ Add 底部抽屜 ===== -->
+  <div class="sheet-backdrop" id="addPopover">
+    <div class="sheet-card">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3>add to room</h3>
+        <button class="modal-close" style="position:static;" id="closeAddBtn" title="Close">✕</button>
+      </div>
 
-    const loginModal = document.getElementById('loginModal');
-    const moodModal = document.getElementById('moodModal');
-    const authBtn = document.getElementById('authBtn');
-    const loginForm = document.getElementById('loginForm');
+      <form id="addForm" class="add-form">
+        <label class="upload-zone" id="uploadZone">
+          <input type="file" id="itemImageInput" accept="image/*" hidden />
+          <span id="uploadPlaceholder">tap to pick an image (optional)</span>
+          <img id="imagePreview" style="display:none;" alt="preview" />
+        </label>
+
+        <input type="text" id="itemCaption" placeholder="a quiet line, lyric, or thought..." required />
+        <input type="text" id="itemSong" placeholder="♪ artist — song title (optional)" />
+
+        <div class="mini-swatches" id="addSwatches">
+          <button type="button" class="mini-swatch selected" data-color="#1a1a1a" style="background:#1a1a1a;"></button>
+          <button type="button" class="mini-swatch" data-color="#5b7c99" style="background:#5b7c99;"></button>
+          <button type="button" class="mini-swatch" data-color="#a8c3b8" style="background:#a8c3b8;"></button>
+          <button type="button" class="mini-swatch" data-color="#6b2737" style="background:#6b2737;"></button>
+          <button type="button" class="mini-swatch" data-color="#8e8e93" style="background:#8e8e93;"></button>
+          <button type="button" class="mini-swatch" data-color="#d99b52" style="background:#d99b52;"></button>
+          <button type="button" class="mini-swatch" data-color="#556b52" style="background:#556b52;"></button>
