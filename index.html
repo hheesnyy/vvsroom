@@ -194,4 +194,219 @@
           <button type="button" class="mini-swatch" data-color="#6b2737" style="background:#6b2737;"></button>
           <button type="button" class="mini-swatch" data-color="#8e8e93" style="background:#8e8e93;"></button>
           <button type="button" class="mini-swatch" data-color="#d99b52" style="background:#d99b52;"></button>
-          <button type="button" class="mini-swatch" data-color="#556b52" style="background:#556b52;"></button>
+          <button type="button" class="mini-swatch" data-color="#556b52" style="background:#556b52;"></button>  
+          </div>
+
+        <button type="submit" class="btn-primary full-width">Drop into vv's room</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 改用 type="module" 就能直接 import js/storage.js -->
+  <script type="module">
+    import { Storage } from './js/storage.js';
+
+    const loginModal = document.getElementById('loginModal');
+    const moodModal = document.getElementById('moodModal');
+    const authBtn = document.getElementById('authBtn');
+    const loginForm = document.getElementById('loginForm');
+    const usernameInput = document.getElementById('usernameInput');
+    const pageTitle = document.getElementById('pageTitle');
+    const swatchItems = document.querySelectorAll('.swatch-item');
+    const saveMoodBtn = document.getElementById('saveMoodBtn');
+    const openMoodBtn = document.getElementById('openMoodBtn');
+    const closeMoodBtn = document.getElementById('closeMoodBtn');
+
+    let selectedMood = null;
+    let filterSavedOnly = false;
+
+    function applySaveFilter() {
+      console.log('目前是否只看收藏：', filterSavedOnly);
+    }
+
+    // 1. 檢查是否已經記住帳號
+    function checkAuth() {
+      const savedUser = Storage.getUser();
+      if (savedUser?.name) {
+        authBtn.textContent = savedUser.name;
+        loginModal.classList.remove('active');
+      } else {
+        authBtn.textContent = 'Log in';
+        loginModal.classList.add('active');
+      }
+    }
+
+    // 2. 送出登入
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = usernameInput.value.trim();
+      if (!name) return;
+      Storage.setUser({ name });
+      checkAuth();
+      setTimeout(() => moodModal.classList.add('active'), 250);
+    });
+
+    // 3. 點右上角按鈕（未登入→開登入窗；已登入→詢問是否登出）
+    authBtn.addEventListener('click', () => {
+      const savedUser = Storage.getUser();
+      if (savedUser?.name) {
+        if (confirm(`要登出 ${savedUser.name} 嗎？`)) {
+          localStorage.removeItem('vvs_user');
+          checkAuth();
+        }
+      } else {
+        loginModal.classList.add('active');
+      }
+    });
+
+    // 4. 開啟／關閉 How's your day? 視窗
+    openMoodBtn.addEventListener('click', () => moodModal.classList.add('active'));
+    closeMoodBtn.addEventListener('click', () => moodModal.classList.remove('active'));
+    moodModal.addEventListener('click', (e) => {
+      if (e.target === moodModal) moodModal.classList.remove('active');
+    });
+
+    // 5. 選擇六個色卡
+    swatchItems.forEach((item) => {
+      item.addEventListener('click', () => {
+        swatchItems.forEach((el) => el.classList.remove('selected'));
+        item.classList.add('selected');
+        selectedMood = {
+          label: item.dataset.label,
+          color: item.dataset.color
+        };
+      });
+    });
+
+    // 6. 儲存今天的心情色卡
+    saveMoodBtn.addEventListener('click', () => {
+      if (!selectedMood) {
+        alert('先選一個今天的顏色吧！');
+        return;
+      }
+      const note = document.getElementById('moodNote').value.trim();
+      Storage.setMood({ ...selectedMood, note });
+      pageTitle.textContent = selectedMood.label;
+      pageTitle.style.color = selectedMood.color;
+      moodModal.classList.remove('active');
+    });
+
+    // 7. 懸浮底部膠囊導覽列互動
+    const fnavBtns = document.querySelectorAll('.fnav-btn[data-view]');
+    fnavBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        fnavBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const view = btn.dataset.view;
+        if (view === 'search') {
+          document.getElementById('searchInput')?.focus();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (view === 'likes') {
+          filterSavedOnly = true;
+          applySaveFilter();
+        } else if (view === 'home') {
+          filterSavedOnly = false;
+          applySaveFilter();
+        } else if (view === 'profile') {
+          authBtn.click();
+        }
+      });
+    });
+
+    // 8. Day 3: + Add 底部抽屜與新增卡片
+    const addPopover = document.getElementById('addPopover');
+    const closeAddBtn = document.getElementById('closeAddBtn');
+    const topAddBtn = document.getElementById('topAddBtn');
+    const fnavAddBtn = document.getElementById('fnavAddBtn');
+    const addForm = document.getElementById('addForm');
+    const itemImageInput = document.getElementById('itemImageInput');
+    const imagePreview = document.getElementById('imagePreview');
+    const uploadPlaceholder = document.getElementById('uploadPlaceholder');
+    const grid = document.getElementById('grid');
+
+    let selectedAddColor = '#1a1a1a';
+    let uploadedImageData = '';
+
+    const openAddSheet = () => addPopover.classList.add('active');
+    const closeAddSheet = () => addPopover.classList.remove('active');
+
+    topAddBtn?.addEventListener('click', openAddSheet);
+    fnavAddBtn?.addEventListener('click', openAddSheet);
+    closeAddBtn?.addEventListener('click', closeAddSheet);
+    addPopover?.addEventListener('click', (e) => {
+      if (e.target === addPopover) closeAddSheet();
+    });
+
+    itemImageInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        uploadedImageData = reader.result;
+        imagePreview.src = uploadedImageData;
+        imagePreview.style.display = 'block';
+        uploadPlaceholder.style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.querySelectorAll('#addSwatches .mini-swatch').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#addSwatches .mini-swatch').forEach((b) => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedAddColor = btn.dataset.color;
+      });
+    });
+
+    function renderCardToGrid(item) {
+      const card = document.createElement('div');
+      card.className = 'grid-item';
+      const mediaHTML = item.image
+        ? `<img src="${item.image}" alt="${item.caption}" />`
+        : `<div style="height: 280px; background: ${item.color || '#1a1a1a'};"></div>`;
+
+      card.innerHTML = `
+        ${mediaHTML}
+        <div class="item-overlay">
+          <div class="item-caption">${item.caption}</div>
+          ${item.song ? `<div class="item-song">♪ ${item.song}</div>` : ''}
+        </div>
+      `;
+      grid.prepend(card);
+    }
+
+    addForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const caption = document.getElementById('itemCaption').value.trim();
+      const song = document.getElementById('itemSong').value.trim();
+      if (!caption) return;
+
+      const newItem = Storage.addItem({
+        caption,
+        song,
+        color: selectedAddColor,
+        image: uploadedImageData
+      });
+      renderCardToGrid(newItem);
+
+      addForm.reset();
+      uploadedImageData = '';
+      imagePreview.style.display = 'none';
+      uploadPlaceholder.style.display = 'inline';
+      closeAddSheet();
+    });
+
+    // 初始化
+    checkAuth();
+    const savedMood = Storage.getMood();
+    if (savedMood) {
+      pageTitle.textContent = savedMood.label;
+      pageTitle.style.color = savedMood.color;
+    }
+
+    const existingItems = Storage.getItems();
+    existingItems.forEach(renderCardToGrid);
+  </script>
+
+</body>
+</html>
