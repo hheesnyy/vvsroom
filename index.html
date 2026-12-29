@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vv's room</title>
+  <!-- 拆檔後的 3 個 CSS -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+</head>
+<body>
+
+  <!-- 頂部導覽列 -->
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="#" class="logo">:: vv's room</a>
+      <a href="#" class="nav-link active">Explore</a>
+      <a href="#" class="nav-link">Sequence</a>
+      <a href="#" class="nav-link">Archive</a>
+    </div>
+
+    <div class="search-bar">
+      <span>⌕</span>
+      <input type="text" id="searchInput" placeholder="black, velvet, last kiss..." />
+      <button class="color-dot-btn" id="openMoodBtn" title="How's your day?"></button>
+    </div>
+
+    <div class="nav-right">
+      <button class="btn-ghost" id="authBtn">Log in</button>
+      <button class="btn-primary" id="topAddBtn">+ Add</button>
+    </div>
+  </header>
+
+  <!-- 次導覽與切換標籤 -->
+  <div class="sub-header">
+    <h1 class="page-title" id="pageTitle">black</h1>
+    <div class="tab-group">
+      <button class="tab-btn active">Elements</button>
+      <button class="tab-btn">Collections</button>
+      <button class="tab-btn">Profiles</button>
+    </div>
+    <div class="toolbar-icons">
+      <button class="icon-btn" title="Sort">⇅</button>
+      <button class="icon-btn" title="Filter">⛭</button>
+    </div>
+  </div>
+
+  <!-- 瀑布流內容區 -->
+  <main class="masonry-container" id="grid">
+    <div class="grid-item">
+      <div style="height: 340px; background: #1a1a1a;"></div>
+      <div class="item-overlay">
+        <div class="item-caption">秋末</div>
+        <div class="item-song">♪ Mariah Carey — Last Kiss</div>
+      </div>
+    </div>
+    <div class="grid-item">
+      <div style="height: 240px; background: #e8e6e1;"></div>
+      <div class="item-overlay">
+        <div class="item-caption">6:39</div>
+        <div class="item-song">♪ Frank Ocean — Close to You</div>
+      </div>
+    </div>
+    <div class="grid-item">
+      <div style="height: 390px; background: #2d2926;"></div>
+      <div class="item-overlay">
+        <div class="item-caption">that means i'm free</div>
+        <div class="item-song">♪ Sade — Please Send Me Someone</div>
+      </div>
+    </div>
+    <div class="grid-item">
+      <div style="height: 290px; background: #5a5d5c;"></div>
+      <div class="item-overlay">
+        <div class="item-caption">plus, if it's meant to be,</div>
+        <div class="item-song">♪ SZA — Open Arms</div>
+      </div>
+    </div>
+    <div class="grid-item">
+      <div style="height: 360px; background: #111111;"></div>
+      <div class="item-overlay">
+        <div class="item-caption">finals week or my final week</div>
+        <div class="item-song">♪ Ciara — Body Party</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== 懸浮 5-icon 底部膠囊導覽列 (Savee App Style) ===== -->
+  <nav class="floating-nav" aria-label="Bottom navigation">
+    <button class="fnav-btn active" data-view="home" title="Home">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+    </button>
+    <button class="fnav-btn" data-view="search" title="Search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+    </button>
+    <button class="fnav-btn fnav-add" id="fnavAddBtn" title="Add">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <button class="fnav-btn" data-view="likes" title="Saved">
+      <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </button>
+    <button class="fnav-btn" data-view="profile" title="Profile">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+    </button>
+  </nav>
+
+  <!-- ===== 彈窗 1：登入頁面 ===== -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>welcome to vv's room</h2>
+        <p>enter anything for now — we'll remember you.</p>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <input type="text" id="usernameInput" placeholder="username or email..." required />
+        <input type="password" id="passwordInput" placeholder="password (optional for now)" />
+        <button type="submit" class="btn-primary full-width">Continue</button>
+      </form>
+
+      <div class="divider"><span>or later with</span></div>
+
+      <div class="social-btns">
+        <button type="button" class="btn-outline full-width" onclick="alert('之後會接 Google 登入！')">Continue with Google</button>
+        <button type="button" class="btn-outline full-width" onclick="alert('之後會接 Apple 登入！')">Continue with Apple</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 彈窗 2：How's your day? 六色心情色卡 ===== -->
+  <div class="modal-backdrop" id="moodModal">
+    <div class="modal-card mood-card">
+      <button class="modal-close" id="closeMoodBtn" title="Close">✕</button>
+      <div class="modal-header">
+        <h2>How's your day?</h2>
+        <p>pick a shade that feels like today.</p>
+      </div>
+
+      <div class="swatch-grid">
+        <button class="swatch-item" data-color="#5b7c99" data-label="blue">
+          <div class="swatch-box" style="background: #5b7c99;"></div>
+          <span>blue</span>
+        </button>
+        <button class="swatch-item" data-color="#a8c3b8" data-label="mint">
+          <div class="swatch-box" style="background: #a8c3b8;"></div>
+          <span>薄荷綠</span>
+        </button>
+        <button class="swatch-item" data-color="#6b2737" data-label="burgundy">
+          <div class="swatch-box" style="background: #6b2737;"></div>
+          <span>酒紅色</span>
+        </button>
+        <button class="swatch-item" data-color="#8e8e93" data-label="grey">
+          <div class="swatch-box" style="background: #8e8e93;"></div>
+          <span>灰色</span>
+        </button>
+        <button class="swatch-item" data-color="#d99b52" data-label="amber">
+          <div class="swatch-box" style="background: #d99b52;"></div>
+          <span>橘黃色</span>
+        </button>
+        <button class="swatch-item" data-color="#556b52" data-label="green">
+          <div class="swatch-box" style="background: #556b52;"></div>
+          <span>綠色</span>
+        </button>
+      </div>
+
+      <input type="text" id="moodNote" class="mood-note-input" placeholder="a quiet note or song for today..." />
+      <button type="button" class="btn-primary full-width" id="saveMoodBtn">Save today's mood</button>
+    </div>
+  </div>
+
+  <!-- 改用 type="module" 就能直接 import js/storage.js -->
+  <script type="module">
+    import { Storage } from './js/storage.js';
+
+    const loginModal = document.getElementById('loginModal');
+    const moodModal = document.getElementById('moodModal');
+    const authBtn = document.getElementById('authBtn');
+    const loginForm = document.getElementById('loginForm');

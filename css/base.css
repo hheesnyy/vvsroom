@@ -1,0 +1,24 @@
+:root {
+  --bg: #ffffff;
+  --surface: #f4f4f4;
+  --surface-hover: #ebebeb;
+  --text: #111111;
+  --text-muted: #767676;
+  --border: #e5e5e5;
+  --radius-pill: 9999px;
+  --radius-card: 2px;
+  --gap: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
