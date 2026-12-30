@@ -36,54 +36,31 @@
   <div class="sub-header">
     <h1 class="page-title" id="pageTitle">black</h1>
     <div class="tab-group">
-      <button class="tab-btn active">Elements</button>
-      <button class="tab-btn">Collections</button>
-      <button class="tab-btn">Profiles</button>
+      <button class="tab-btn active" data-tab="elements">Elements</button>
+      <button class="tab-btn" data-tab="collections">Collections</button>
+      <button class="tab-btn" data-tab="profiles">Profiles</button>
     </div>
     <div class="toolbar-icons">
-      <button class="icon-btn" title="Sort">⇅</button>
-      <button class="icon-btn" title="Filter">⛭</button>
+      <button class="icon-btn" id="sortBtn" title="Sort">⇅</button>
+      <button class="icon-btn" id="filterMoodBtn" title="Filter by mood color">⛭</button>
+    </div>
+  </div>
+
+  <!-- 個人頁頂部欄（Savee Profile Style：Saves / Boards） -->
+  <div class="profile-header" id="profileHeader" style="display: none;">
+    <div class="profile-avatar" id="profileAvatar">v</div>
+    <div class="profile-tabs">
+      <button class="profile-tab active" data-ptab="saves">Saves</button>
+      <button class="profile-tab" data-ptab="boards">Boards</button>
+    </div>
+    <div class="profile-actions">
+      <button class="icon-btn" id="profileSearchBtn" title="Search">⌕</button>
+      <button class="icon-btn" id="profileMenuBtn" title="Log out">＝</button>
     </div>
   </div>
 
   <!-- 瀑布流內容區 -->
-  <main class="masonry-container" id="grid">
-    <div class="grid-item">
-      <div style="height: 340px; background: #1a1a1a;"></div>
-      <div class="item-overlay">
-        <div class="item-caption">秋末</div>
-        <div class="item-song">♪ Mariah Carey — Last Kiss</div>
-      </div>
-    </div>
-    <div class="grid-item">
-      <div style="height: 240px; background: #e8e6e1;"></div>
-      <div class="item-overlay">
-        <div class="item-caption">6:39</div>
-        <div class="item-song">♪ Frank Ocean — Close to You</div>
-      </div>
-    </div>
-    <div class="grid-item">
-      <div style="height: 390px; background: #2d2926;"></div>
-      <div class="item-overlay">
-        <div class="item-caption">that means i'm free</div>
-        <div class="item-song">♪ Sade — Please Send Me Someone</div>
-      </div>
-    </div>
-    <div class="grid-item">
-      <div style="height: 290px; background: #5a5d5c;"></div>
-      <div class="item-overlay">
-        <div class="item-caption">plus, if it's meant to be,</div>
-        <div class="item-song">♪ SZA — Open Arms</div>
-      </div>
-    </div>
-    <div class="grid-item">
-      <div style="height: 360px; background: #111111;"></div>
-      <div class="item-overlay">
-        <div class="item-caption">finals week or my final week</div>
-        <div class="item-song">♪ Ciara — Body Party</div>
-      </div>
-    </div>
-  </main>
+  <main class="masonry-container" id="grid"></main>
 
   <!-- ===== 懸浮 5-icon 底部膠囊導覽列 (Savee App Style) ===== -->
   <nav class="floating-nav" aria-label="Bottom navigation">
@@ -194,11 +171,27 @@
           <button type="button" class="mini-swatch" data-color="#6b2737" style="background:#6b2737;"></button>
           <button type="button" class="mini-swatch" data-color="#8e8e93" style="background:#8e8e93;"></button>
           <button type="button" class="mini-swatch" data-color="#d99b52" style="background:#d99b52;"></button>
-          <button type="button" class="mini-swatch" data-color="#556b52" style="background:#556b52;"></button>  
-          </div>
+          <button type="button" class="mini-swatch" data-color="#556b52" style="background:#556b52;"></button>
+        </div>
 
         <button type="submit" class="btn-primary full-width">Drop into vv's room</button>
       </form>
+    </div>
+  </div>
+
+  <!-- ===== 彈窗 4：Lightbox 單圖放大頁 (Step 5) ===== -->
+  <div class="lightbox-backdrop" id="lightboxModal">
+    <button class="lightbox-close" id="closeLightboxBtn" title="Close">✕</button>
+    <div class="lightbox-content">
+      <div class="lightbox-media" id="lightboxMedia"></div>
+      <div class="lightbox-meta">
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+        <div class="lightbox-song" id="lightboxSong"></div>
+      </div>
+      <div class="lightbox-actions">
+        <button type="button" class="lightbox-save-btn" id="lightboxSaveBtn">Save</button>
+        <button type="button" class="lightbox-delete-btn" id="lightboxDeleteBtn">Delete</button>
+      </div>
     </div>
   </div>
 
@@ -206,6 +199,7 @@
   <script type="module">
     import { Storage } from './js/storage.js';
 
+    // DOM 元素
     const loginModal = document.getElementById('loginModal');
     const moodModal = document.getElementById('moodModal');
     const authBtn = document.getElementById('authBtn');
@@ -217,14 +211,252 @@
     const openMoodBtn = document.getElementById('openMoodBtn');
     const closeMoodBtn = document.getElementById('closeMoodBtn');
 
-    let selectedMood = null;
-    let filterSavedOnly = false;
+    const navbar = document.querySelector('.navbar');
+    const subHeader = document.querySelector('.sub-header');
+    const profileHeader = document.getElementById('profileHeader');
+    const profileAvatar = document.getElementById('profileAvatar');
+    const profileTabs = document.querySelectorAll('.profile-tab');
+    const searchInput = document.getElementById('searchInput');
+    const grid = document.getElementById('grid');
 
-    function applySaveFilter() {
-      console.log('目前是否只看收藏：', filterSavedOnly);
+    // Lightbox 元素
+    const lightboxModal = document.getElementById('lightboxModal');
+    const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+    const lightboxMedia = document.getElementById('lightboxMedia');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxSong = document.getElementById('lightboxSong');
+    const lightboxSaveBtn = document.getElementById('lightboxSaveBtn');
+    const lightboxDeleteBtn = document.getElementById('lightboxDeleteBtn');
+
+    // 預設示範卡片（當使用者還沒有上傳任何資料時顯示）
+    const DEFAULT_ITEMS = [
+      { id: 'demo-1', caption: '秋末', song: 'Mariah Carey — Last Kiss', color: '#1a1a1a', image: '' },
+      { id: 'demo-2', caption: '6:39', song: 'Frank Ocean — Close to You', color: '#e8e6e1', image: '' },
+      { id: 'demo-3', caption: "that means i'm free", song: 'Sade — Please Send Me Someone', color: '#2d2926', image: '' },
+      { id: 'demo-4', caption: "plus, if it's meant to be,", song: 'SZA — Open Arms', color: '#5a5d5c', image: '' },
+      { id: 'demo-5', caption: 'finals week or my final week', song: 'Ciara — Body Party', color: '#111111', image: '' }
+    ];
+
+    // 狀態
+    let selectedMood = null;
+    let currentView = 'home';        // home | search | likes | profile
+    let currentProfileTab = 'saves'; // saves | boards
+    let activeColorFilter = null;    // 點 Board 或 Filter 時的顏色篩選
+    let reverseOrder = false;        // 排序開關
+    let activeLightboxItem = null;
+
+    // ===== 資料輔助（ID 收藏 & 刪除，不複製圖片） =====
+    function getSavedIds() {
+      try { return JSON.parse(localStorage.getItem('vvs_saved_ids') || '[]'); }
+      catch { return []; }
+    }
+    function toggleSaveId(id) {
+      const ids = getSavedIds();
+      const idx = ids.indexOf(id);
+      if (idx > -1) ids.splice(idx, 1);
+      else ids.push(id);
+      localStorage.setItem('vvs_saved_ids', JSON.stringify(ids));
+      return ids.includes(id);
+    }
+    function getAllItemsWithIds() {
+      const stored = Storage.getItems() || [];
+      const merged = stored.map((item, i) => ({
+        ...item,
+        id: item.id || `item-${i}-${(item.caption || '').slice(0, 6)}`
+      }));
+      return merged.length > 0 ? merged : DEFAULT_ITEMS;
+    }
+    function deleteItemById(id) {
+      if (String(id).startsWith('demo-')) {
+        alert('這是示範卡片，上傳你自己的圖片後就可以自由刪除囉！');
+        return;
+      }
+      const stored = Storage.getItems() || [];
+      const next = stored.filter((item, i) => {
+        const itemId = item.id || `item-${i}-${(item.caption || '').slice(0, 6)}`;
+        return itemId !== id;
+      });
+      localStorage.setItem('vvs_items', JSON.stringify(next));
+      // 同步清掉 savedIds 裡的殘留 ID
+      const saved = getSavedIds().filter((sid) => sid !== id);
+      localStorage.setItem('vvs_saved_ids', JSON.stringify(saved));
     }
 
-    // 1. 檢查是否已經記住帳號
+    // ===== Step 3 尾巴：Canvas 圖片壓縮（突破 localStorage 5MB 上限） =====
+    function compressImage(file, maxWidth = 900, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // ===== Step 4 & 6：統一重新渲染瀑布流 =====
+    function refreshGrid() {
+      const keyword = (searchInput?.value || '').trim().toLowerCase();
+      const savedIds = getSavedIds();
+      let items = getAllItemsWithIds();
+
+      // 反轉排序
+      if (!reverseOrder) {
+        items = [...items].reverse(); // 預設最新的在最前面
+      }
+
+      // 如果是 Profile 的 Boards 頁籤 → 依心情色卡自動分組
+      if (currentView === 'profile' && currentProfileTab === 'boards') {
+        grid.innerHTML = '';
+        const groups = {};
+        items.forEach((item) => {
+          const color = item.color || '#1a1a1a';
+          if (!groups[color]) groups[color] = [];
+          groups[color].push(item);
+        });
+        Object.entries(groups).forEach(([color, groupItems]) => {
+          const board = document.createElement('div');
+          board.className = 'board-card';
+          board.style.background = color;
+          board.innerHTML = `
+            <h4>${groupItems.length} elements</h4>
+            <span>tap to view shade</span>
+          `;
+          board.addEventListener('click', () => {
+            activeColorFilter = color;
+            currentProfileTab = 'saves';
+            profileTabs.forEach((t) => t.classList.toggle('active', t.dataset.ptab === 'saves'));
+            refreshGrid();
+          });
+          grid.appendChild(board);
+        });
+        return;
+      }
+
+      // 依檢視模式篩選
+      if (currentView === 'likes') {
+        items = items.filter((item) => savedIds.includes(item.id));
+      } else if (currentView === 'profile' && currentProfileTab === 'saves') {
+        // Profile 的 Saves 預設顯示所有已收藏；若還沒收藏任何東西則顯示全部
+        const likedItems = items.filter((item) => savedIds.includes(item.id));
+        if (likedItems.length > 0 && !activeColorFilter) {
+          items = likedItems;
+        }
+      }
+
+      // 心情色卡篩選
+      if (activeColorFilter) {
+        items = items.filter((item) => (item.color || '').toLowerCase() === activeColorFilter.toLowerCase());
+      }
+
+      // 關鍵字搜尋（文字 / 歌名 / 色票）
+      if (keyword) {
+        items = items.filter((item) => {
+          const text = `${item.caption || ''} ${item.song || ''} ${item.color || ''}`.toLowerCase();
+          return text.includes(keyword);
+        });
+      }
+
+      renderItems(items, savedIds);
+    }
+
+    function renderItems(items, savedIds) {
+      grid.innerHTML = '';
+      if (items.length === 0) {
+        grid.innerHTML = `<p style="color:#888; font-size:14px; padding:24px 8px;">還沒有符合的收藏。</p>`;
+        return;
+      }
+
+      items.forEach((item) => {
+        const isLiked = savedIds.includes(item.id);
+        const card = document.createElement('div');
+        card.className = 'grid-item';
+        const mediaHTML = item.image
+          ? `<img src="${item.image}" alt="${item.caption}" />`
+          : `<div style="height: 280px; background: ${item.color || '#1a1a1a'};"></div>`;
+
+        card.innerHTML = `
+          <button class="card-like-btn ${isLiked ? 'liked' : ''}" title="Save">${isLiked ? '♥' : '♡'}</button>
+          ${mediaHTML}
+          <div class="item-overlay">
+            <div class="item-caption">${item.caption}</div>
+            ${item.song ? `<div class="item-song">♪ ${item.song}</div>` : ''}
+          </div>
+        `;
+
+        // 點擊右上角愛心 → 只收藏 ID，不觸發放大頁
+        const likeBtn = card.querySelector('.card-like-btn');
+        likeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const nowLiked = toggleSaveId(item.id);
+          likeBtn.classList.toggle('liked', nowLiked);
+          likeBtn.textContent = nowLiked ? '♥' : '♡';
+          if (currentView === 'likes' && !nowLiked) refreshGrid();
+        });
+
+        // 點擊卡片本體 → 開啟 Lightbox 放大頁
+        card.addEventListener('click', () => openLightbox(item));
+
+        grid.appendChild(card);
+      });
+    }
+
+    // ===== Step 5：Lightbox 放大頁邏輯 =====
+    function openLightbox(item) {
+      activeLightboxItem = item;
+      const isLiked = getSavedIds().includes(item.id);
+      lightboxMedia.innerHTML = item.image
+        ? `<img src="${item.image}" alt="${item.caption}" />`
+        : `<div class="lightbox-color-block" style="background: ${item.color || '#1a1a1a'};"></div>`;
+      lightboxCaption.textContent = item.caption || '';
+      lightboxSong.textContent = item.song ? `♪ ${item.song}` : '';
+      lightboxSaveBtn.textContent = isLiked ? 'Saved' : 'Save';
+      lightboxModal.classList.add('active');
+    }
+
+    function closeLightbox() {
+      lightboxModal.classList.remove('active');
+      activeLightboxItem = null;
+    }
+
+    closeLightboxBtn.addEventListener('click', closeLightbox);
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+
+    lightboxSaveBtn.addEventListener('click', () => {
+      if (!activeLightboxItem) return;
+      const nowLiked = toggleSaveId(activeLightboxItem.id);
+      lightboxSaveBtn.textContent = nowLiked ? 'Saved' : 'Save';
+      refreshGrid();
+    });
+
+    lightboxDeleteBtn.addEventListener('click', () => {
+      if (!activeLightboxItem) return;
+      if (confirm('確定要刪除這筆收藏嗎？')) {
+        deleteItemById(activeLightboxItem.id);
+        closeLightbox();
+        refreshGrid();
+      }
+    });
+
+    // ===== 1. 登入／帳號 =====
     function checkAuth() {
       const savedUser = Storage.getUser();
       if (savedUser?.name) {
@@ -236,7 +468,6 @@
       }
     }
 
-    // 2. 送出登入
     loginForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = usernameInput.value.trim();
@@ -246,7 +477,6 @@
       setTimeout(() => moodModal.classList.add('active'), 250);
     });
 
-    // 3. 點右上角按鈕（未登入→開登入窗；已登入→詢問是否登出）
     authBtn.addEventListener('click', () => {
       const savedUser = Storage.getUser();
       if (savedUser?.name) {
@@ -259,26 +489,21 @@
       }
     });
 
-    // 4. 開啟／關閉 How's your day? 視窗
+    // ===== 2. How's your day? 六色心情色卡 =====
     openMoodBtn.addEventListener('click', () => moodModal.classList.add('active'));
     closeMoodBtn.addEventListener('click', () => moodModal.classList.remove('active'));
     moodModal.addEventListener('click', (e) => {
       if (e.target === moodModal) moodModal.classList.remove('active');
     });
 
-    // 5. 選擇六個色卡
     swatchItems.forEach((item) => {
       item.addEventListener('click', () => {
         swatchItems.forEach((el) => el.classList.remove('selected'));
         item.classList.add('selected');
-        selectedMood = {
-          label: item.dataset.label,
-          color: item.dataset.color
-        };
+        selectedMood = { label: item.dataset.label, color: item.dataset.color };
       });
     });
 
-    // 6. 儲存今天的心情色卡
     saveMoodBtn.addEventListener('click', () => {
       if (!selectedMood) {
         alert('先選一個今天的顏色吧！');
@@ -291,29 +516,71 @@
       moodModal.classList.remove('active');
     });
 
-    // 7. 懸浮底部膠囊導覽列互動
+    // 頂部排序 & 依目前心情色卡篩選
+    document.getElementById('sortBtn')?.addEventListener('click', () => {
+      reverseOrder = !reverseOrder;
+      refreshGrid();
+    });
+    document.getElementById('filterMoodBtn')?.addEventListener('click', () => {
+      const savedMood = Storage.getMood();
+      if (!savedMood?.color) {
+        moodModal.classList.add('active');
+        return;
+      }
+      activeColorFilter = activeColorFilter ? null : savedMood.color;
+      refreshGrid();
+    });
+
+    // ===== 3. 即時搜尋 =====
+    searchInput?.addEventListener('input', () => refreshGrid());
+
+    // ===== 4. 底部 5-icon 懸浮膠囊切換 =====
     const fnavBtns = document.querySelectorAll('.fnav-btn[data-view]');
     fnavBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         fnavBtns.forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        const view = btn.dataset.view;
-        if (view === 'search') {
-          document.getElementById('searchInput')?.focus();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        } else if (view === 'likes') {
-          filterSavedOnly = true;
-          applySaveFilter();
-        } else if (view === 'home') {
-          filterSavedOnly = false;
-          applySaveFilter();
-        } else if (view === 'profile') {
-          authBtn.click();
+        currentView = btn.dataset.view;
+        activeColorFilter = null;
+
+        if (currentView === 'profile') {
+          const user = Storage.getUser();
+          profileAvatar.textContent = user?.name ? user.name[0] : 'v';
+          navbar.style.display = 'none';
+          subHeader.style.display = 'none';
+          profileHeader.style.display = 'flex';
+        } else {
+          navbar.style.display = '';
+          subHeader.style.display = '';
+          profileHeader.style.display = 'none';
+          if (currentView === 'search') {
+            searchInput?.focus();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
         }
+        refreshGrid();
       });
     });
 
-    // 8. Day 3: + Add 底部抽屜與新增卡片
+    // Profile 頁內的 Saves / Boards 切換
+    profileTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        profileTabs.forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentProfileTab = tab.dataset.ptab;
+        activeColorFilter = null;
+        refreshGrid();
+      });
+    });
+
+    document.getElementById('profileSearchBtn')?.addEventListener('click', () => {
+      document.querySelector('.fnav-btn[data-view="search"]')?.click();
+    });
+    document.getElementById('profileMenuBtn')?.addEventListener('click', () => {
+      authBtn.click();
+    });
+
+    // ===== 5. + Add 底部抽屜（含 Canvas 壓縮） =====
     const addPopover = document.getElementById('addPopover');
     const closeAddBtn = document.getElementById('closeAddBtn');
     const topAddBtn = document.getElementById('topAddBtn');
@@ -322,7 +589,6 @@
     const itemImageInput = document.getElementById('itemImageInput');
     const imagePreview = document.getElementById('imagePreview');
     const uploadPlaceholder = document.getElementById('uploadPlaceholder');
-    const grid = document.getElementById('grid');
 
     let selectedAddColor = '#1a1a1a';
     let uploadedImageData = '';
@@ -337,17 +603,19 @@
       if (e.target === addPopover) closeAddSheet();
     });
 
-    itemImageInput.addEventListener('change', (e) => {
+    itemImageInput.addEventListener('change', async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        uploadedImageData = reader.result;
+      uploadPlaceholder.textContent = 'Compressing...';
+      try {
+        uploadedImageData = await compressImage(file, 900, 0.72);
         imagePreview.src = uploadedImageData;
         imagePreview.style.display = 'block';
         uploadPlaceholder.style.display = 'none';
-      };
-      reader.readAsDataURL(file);
+      } catch (err) {
+        alert('圖片壓縮失敗，請換一張試試看');
+        uploadPlaceholder.textContent = 'tap to pick an image (optional)';
+      }
     });
 
     document.querySelectorAll('#addSwatches .mini-swatch').forEach((btn) => {
@@ -358,54 +626,37 @@
       });
     });
 
-    function renderCardToGrid(item) {
-      const card = document.createElement('div');
-      card.className = 'grid-item';
-      const mediaHTML = item.image
-        ? `<img src="${item.image}" alt="${item.caption}" />`
-        : `<div style="height: 280px; background: ${item.color || '#1a1a1a'};"></div>`;
-
-      card.innerHTML = `
-        ${mediaHTML}
-        <div class="item-overlay">
-          <div class="item-caption">${item.caption}</div>
-          ${item.song ? `<div class="item-song">♪ ${item.song}</div>` : ''}
-        </div>
-      `;
-      grid.prepend(card);
-    }
-
     addForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const caption = document.getElementById('itemCaption').value.trim();
       const song = document.getElementById('itemSong').value.trim();
       if (!caption) return;
 
-      const newItem = Storage.addItem({
+      Storage.addItem({
+        id: 'item-' + Date.now(),
         caption,
         song,
         color: selectedAddColor,
         image: uploadedImageData
       });
-      renderCardToGrid(newItem);
 
       addForm.reset();
       uploadedImageData = '';
       imagePreview.style.display = 'none';
       uploadPlaceholder.style.display = 'inline';
+      uploadPlaceholder.textContent = 'tap to pick an image (optional)';
       closeAddSheet();
+      refreshGrid();
     });
 
-    // 初始化
+    // ===== 初始化 =====
     checkAuth();
     const savedMood = Storage.getMood();
     if (savedMood) {
       pageTitle.textContent = savedMood.label;
       pageTitle.style.color = savedMood.color;
     }
-
-    const existingItems = Storage.getItems();
-    existingItems.forEach(renderCardToGrid);
+    refreshGrid();
   </script>
 
 </body>
