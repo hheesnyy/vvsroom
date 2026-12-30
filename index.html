@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>vv's room</title>
-  <!-- 拆檔後的 3 個 CSS -->
-  <link rel="stylesheet" href="css/base.css?v=2" />
-  <link rel="stylesheet" href="css/components.css?v=2" />
-  <link rel="stylesheet" href="css/layout.css?v=2" />
+  <!-- 拆檔後的 3 個 CSS（加上版本號避免快取） -->
+  <link rel="stylesheet" href="css/base.css?v=3" />
+  <link rel="stylesheet" href="css/components.css?v=3" />
+  <link rel="stylesheet" href="css/layout.css?v=3" />
 </head>
 <body>
 
-  <!-- 頂部導覽列 -->
+  <!-- [HTML-1] 頂部導覽列 -->
   <header class="navbar">
     <div class="nav-left">
       <a href="#" class="logo">:: vv's room</a>
@@ -32,7 +32,7 @@
     </div>
   </header>
 
-  <!-- 次導覽與切換標籤 -->
+  <!-- [HTML-2] 次導覽與切換標籤（Elements / Collections / Profiles） -->
   <div class="sub-header">
     <h1 class="page-title" id="pageTitle">black</h1>
     <div class="tab-group">
@@ -46,9 +46,9 @@
     </div>
   </div>
 
-  <!-- 個人頁頂部欄（Savee Profile Style：Saves / Boards） -->
+  <!-- [HTML-3] 個人頁頂部欄（Savee Profile Style：Saves / Boards） -->
   <div class="profile-header" id="profileHeader" style="display: none;">
-    <div class="profile-avatar" id="profileAvatar">v</div>
+    <div class="profile-avatar" id="profileAvatar" title="Edit profile & avatar">v</div>
     <div class="profile-tabs">
       <button class="profile-tab active" data-ptab="saves">Saves</button>
       <button class="profile-tab" data-ptab="boards">Boards</button>
@@ -59,10 +59,10 @@
     </div>
   </div>
 
-  <!-- 瀑布流內容區 -->
+  <!-- [HTML-4] 瀑布流內容區 -->
   <main class="masonry-container" id="grid"></main>
 
-  <!-- ===== 懸浮 5-icon 底部膠囊導覽列 (Savee App Style) ===== -->
+  <!-- [HTML-5] 懸浮 5-icon 底部膠囊導覽列 (Savee App Style) -->
   <nav class="floating-nav" aria-label="Bottom navigation">
     <button class="fnav-btn active" data-view="home" title="Home">
       <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/></svg>
@@ -81,7 +81,7 @@
     </button>
   </nav>
 
-  <!-- ===== 彈窗 1：登入頁面 ===== -->
+  <!-- [HTML-6] 彈窗 1：登入頁面 -->
   <div class="modal-backdrop" id="loginModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -104,7 +104,7 @@
     </div>
   </div>
 
-  <!-- ===== 彈窗 2：How's your day? 六色心情色卡 ===== -->
+  <!-- [HTML-7] 彈窗 2：How's your day? 六色心情色卡 -->
   <div class="modal-backdrop" id="moodModal">
     <div class="modal-card mood-card">
       <button class="modal-close" id="closeMoodBtn" title="Close">✕</button>
@@ -145,7 +145,7 @@
     </div>
   </div>
 
-  <!-- ===== 彈窗 3：+ Add 底部抽屜 ===== -->
+  <!-- [HTML-8] 彈窗 3：+ Add 底部抽屜 -->
   <div class="sheet-backdrop" id="addPopover">
     <div class="sheet-card">
       <div class="sheet-handle"></div>
@@ -179,7 +179,7 @@
     </div>
   </div>
 
-  <!-- ===== 彈窗 4：Lightbox 單圖放大頁 (Step 5) ===== -->
+  <!-- [HTML-9] 彈窗 4：Lightbox 單圖放大頁 -->
   <div class="lightbox-backdrop" id="lightboxModal">
     <button class="lightbox-close" id="closeLightboxBtn" title="Close">✕</button>
     <div class="lightbox-content">
@@ -195,11 +195,43 @@
     </div>
   </div>
 
-  <!-- 改用 type="module" 就能直接 import js/storage.js -->
+  <!-- [HTML-10] 彈窗 5：Savee 風格個人檔案 & 更換頭貼 -->
+  <div class="profile-sheet-backdrop" id="profileEditModal">
+    <div class="profile-sheet-card">
+      <button class="modal-close" id="closeProfileEditBtn" title="Close">✕</button>
+
+      <div class="profile-sheet-top">
+        <label class="profile-big-avatar" id="bigAvatarLabel" title="Tap to change photo">
+          <input type="file" id="avatarFileInput" accept="image/*" hidden />
+          <span id="bigAvatarText">v</span>
+          <img id="bigAvatarImg" style="display:none;" alt="avatar" />
+        </label>
+        <div class="profile-info-text">
+          <h3 id="displayProfileName">Sylvia</h3>
+          <div class="handle" id="displayProfileHandle">@vvsroom</div>
+          <div class="bio" id="displayProfileBio">Designer · vv's room</div>
+        </div>
+      </div>
+
+      <div class="profile-sheet-btns">
+        <button type="button" class="btn-outline full-width" id="toggleEditFormBtn">Edit profile</button>
+        <button type="button" class="btn-outline full-width" id="shareProfileBtn">Share profile</button>
+      </div>
+
+      <form id="profileEditForm" class="profile-edit-form">
+        <input type="text" id="editNameInput" placeholder="Name" />
+        <input type="text" id="editHandleInput" placeholder="@handle" />
+        <input type="text" id="editBioInput" placeholder="Bio (e.g. Designer · s'room)" />
+        <button type="submit" class="btn-primary full-width">Save changes</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- JavaScript 模組區 -->
   <script type="module">
     import { Storage } from './js/storage.js';
 
-    // DOM 元素
+    // [JS-1] DOM 元素與預設狀態
     const loginModal = document.getElementById('loginModal');
     const moodModal = document.getElementById('moodModal');
     const authBtn = document.getElementById('authBtn');
@@ -219,7 +251,6 @@
     const searchInput = document.getElementById('searchInput');
     const grid = document.getElementById('grid');
 
-    // Lightbox 元素
     const lightboxModal = document.getElementById('lightboxModal');
     const closeLightboxBtn = document.getElementById('closeLightboxBtn');
     const lightboxMedia = document.getElementById('lightboxMedia');
@@ -228,8 +259,7 @@
     const lightboxSaveBtn = document.getElementById('lightboxSaveBtn');
     const lightboxDeleteBtn = document.getElementById('lightboxDeleteBtn');
 
-    // 預設示範卡片（當使用者還沒有上傳任何資料時顯示）
-   const DEFAULT_ITEMS = [
+    const DEFAULT_ITEMS = [
       { id: 'demo-1', caption: '秋末', song: 'Mariah Carey — Last Kiss', color: '#1a1a1a', image: '', height: 340 },
       { id: 'demo-2', caption: '6:39', song: 'Frank Ocean — Close to You', color: '#e8e6e1', image: '', height: 240 },
       { id: 'demo-3', caption: "that means i'm free", song: 'Sade — Please Send Me Someone', color: '#2d2926', image: '', height: 390 },
@@ -237,15 +267,15 @@
       { id: 'demo-5', caption: 'finals week or my final week', song: 'Ciara — Body Party', color: '#111111', image: '', height: 360 }
     ];
 
-    // 狀態
     let selectedMood = null;
     let currentView = 'home';        // home | search | likes | profile
     let currentProfileTab = 'saves'; // saves | boards
-    let activeColorFilter = null;    // 點 Board 或 Filter 時的顏色篩選
-    let reverseOrder = false;        // 排序開關
+    let currentSubTab = 'elements';  // elements | collections | profiles
+    let activeColorFilter = null;
+    let reverseOrder = false;
     let activeLightboxItem = null;
 
-    // ===== 資料輔助（ID 收藏 & 刪除，不複製圖片） =====
+    // [JS-2] 資料輔助（ID 收藏 & 刪除）
     function getSavedIds() {
       try { return JSON.parse(localStorage.getItem('vvs_saved_ids') || '[]'); }
       catch { return []; }
@@ -277,12 +307,11 @@
         return itemId !== id;
       });
       localStorage.setItem('vvs_items', JSON.stringify(next));
-      // 同步清掉 savedIds 裡的殘留 ID
       const saved = getSavedIds().filter((sid) => sid !== id);
       localStorage.setItem('vvs_saved_ids', JSON.stringify(saved));
     }
 
-    // ===== Step 3 尾巴：Canvas 圖片壓縮（突破 localStorage 5MB 上限） =====
+    // [JS-3] Canvas 圖片壓縮
     function compressImage(file, maxWidth = 900, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -310,19 +339,20 @@
       });
     }
 
-    // ===== Step 4 & 6：統一重新渲染瀑布流 =====
+    // [JS-4] 統一重新渲染瀑布流與 Boards
     function refreshGrid() {
       const keyword = (searchInput?.value || '').trim().toLowerCase();
       const savedIds = getSavedIds();
       let items = getAllItemsWithIds();
 
-      // 反轉排序
       if (!reverseOrder) {
-        items = [...items].reverse(); // 預設最新的在最前面
+        items = [...items].reverse();
       }
 
-      // 如果是 Profile 的 Boards 頁籤 → 依心情色卡自動分組
-      if (currentView === 'profile' && currentProfileTab === 'boards') {
+      if (
+        (currentView === 'profile' && currentProfileTab === 'boards') ||
+        (currentView !== 'profile' && currentSubTab === 'collections')
+      ) {
         grid.innerHTML = '';
         const groups = {};
         items.forEach((item) => {
@@ -340,8 +370,13 @@
           `;
           board.addEventListener('click', () => {
             activeColorFilter = color;
-            currentProfileTab = 'saves';
-            profileTabs.forEach((t) => t.classList.toggle('active', t.dataset.ptab === 'saves'));
+            if (currentView === 'profile') {
+              currentProfileTab = 'saves';
+              profileTabs.forEach((t) => t.classList.toggle('active', t.dataset.ptab === 'saves'));
+            } else {
+              currentSubTab = 'elements';
+              subTabBtns.forEach((b) => b.classList.toggle('active', b.dataset.tab === 'elements'));
+            }
             refreshGrid();
           });
           grid.appendChild(board);
@@ -349,23 +384,19 @@
         return;
       }
 
-      // 依檢視模式篩選
       if (currentView === 'likes') {
         items = items.filter((item) => savedIds.includes(item.id));
       } else if (currentView === 'profile' && currentProfileTab === 'saves') {
-        // Profile 的 Saves 預設顯示所有已收藏；若還沒收藏任何東西則顯示全部
         const likedItems = items.filter((item) => savedIds.includes(item.id));
         if (likedItems.length > 0 && !activeColorFilter) {
           items = likedItems;
         }
       }
 
-      // 心情色卡篩選
       if (activeColorFilter) {
         items = items.filter((item) => (item.color || '').toLowerCase() === activeColorFilter.toLowerCase());
       }
 
-      // 關鍵字搜尋（文字 / 歌名 / 色票）
       if (keyword) {
         items = items.filter((item) => {
           const text = `${item.caption || ''} ${item.song || ''} ${item.color || ''}`.toLowerCase();
@@ -400,7 +431,6 @@
           </div>
         `;
 
-        // 點擊右上角愛心 → 只收藏 ID，不觸發放大頁
         const likeBtn = card.querySelector('.card-like-btn');
         likeBtn.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -410,14 +440,12 @@
           if (currentView === 'likes' && !nowLiked) refreshGrid();
         });
 
-        // 點擊卡片本體 → 開啟 Lightbox 放大頁
         card.addEventListener('click', () => openLightbox(item));
-
         grid.appendChild(card);
       });
     }
 
-    // ===== Step 5：Lightbox 放大頁邏輯 =====
+    // [JS-5] Lightbox 放大頁
     function openLightbox(item) {
       activeLightboxItem = item;
       const isLiked = getSavedIds().includes(item.id);
@@ -429,7 +457,6 @@
       lightboxSaveBtn.textContent = isLiked ? 'Saved' : 'Save';
       lightboxModal.classList.add('active');
     }
-
     function closeLightbox() {
       lightboxModal.classList.remove('active');
       activeLightboxItem = null;
@@ -439,14 +466,12 @@
     lightboxModal.addEventListener('click', (e) => {
       if (e.target === lightboxModal) closeLightbox();
     });
-
     lightboxSaveBtn.addEventListener('click', () => {
       if (!activeLightboxItem) return;
       const nowLiked = toggleSaveId(activeLightboxItem.id);
       lightboxSaveBtn.textContent = nowLiked ? 'Saved' : 'Save';
       refreshGrid();
     });
-
     lightboxDeleteBtn.addEventListener('click', () => {
       if (!activeLightboxItem) return;
       if (confirm('確定要刪除這筆收藏嗎？')) {
@@ -456,7 +481,7 @@
       }
     });
 
-    // ===== 1. 登入／帳號 =====
+    // [JS-6] 登入／帳號
     function checkAuth() {
       const savedUser = Storage.getUser();
       if (savedUser?.name) {
@@ -474,6 +499,7 @@
       if (!name) return;
       Storage.setUser({ name });
       checkAuth();
+      applyAvatarToUI();
       setTimeout(() => moodModal.classList.add('active'), 250);
     });
 
@@ -489,7 +515,7 @@
       }
     });
 
-    // ===== 2. How's your day? 六色心情色卡 =====
+    // [JS-7] 六色心情色卡與排序／搜尋
     openMoodBtn.addEventListener('click', () => moodModal.classList.add('active'));
     closeMoodBtn.addEventListener('click', () => moodModal.classList.remove('active'));
     moodModal.addEventListener('click', (e) => {
@@ -516,7 +542,6 @@
       moodModal.classList.remove('active');
     });
 
-    // 頂部排序 & 依目前心情色卡篩選
     document.getElementById('sortBtn')?.addEventListener('click', () => {
       reverseOrder = !reverseOrder;
       refreshGrid();
@@ -531,10 +556,26 @@
       refreshGrid();
     });
 
-    // ===== 3. 即時搜尋 =====
     searchInput?.addEventListener('input', () => refreshGrid());
 
-    // ===== 4. 底部 5-icon 懸浮膠囊切換 =====
+    // [JS-8] 上方三個分區按鈕 (Elements / Collections / Profiles)
+    const subTabBtns = document.querySelectorAll('.tab-btn[data-tab]');
+    subTabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        subTabBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentSubTab = btn.dataset.tab;
+        activeColorFilter = null;
+
+        if (currentSubTab === 'profiles') {
+          document.querySelector('.fnav-btn[data-view="profile"]')?.click();
+          return;
+        }
+        refreshGrid();
+      });
+    });
+
+    // [JS-9] 底部 5-icon 懸浮膠囊切換
     const fnavBtns = document.querySelectorAll('.fnav-btn[data-view]');
     fnavBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -544,8 +585,7 @@
         activeColorFilter = null;
 
         if (currentView === 'profile') {
-          const user = Storage.getUser();
-          profileAvatar.textContent = user?.name ? user.name[0] : 'v';
+          applyAvatarToUI();
           navbar.style.display = 'none';
           subHeader.style.display = 'none';
           profileHeader.style.display = 'flex';
@@ -562,7 +602,6 @@
       });
     });
 
-    // Profile 頁內的 Saves / Boards 切換
     profileTabs.forEach((tab) => {
       tab.addEventListener('click', () => {
         profileTabs.forEach((t) => t.classList.remove('active'));
@@ -580,7 +619,7 @@
       authBtn.click();
     });
 
-    // ===== 5. + Add 底部抽屜（含 Canvas 壓縮） =====
+    // [JS-10] + Add 底部抽屜
     const addPopover = document.getElementById('addPopover');
     const closeAddBtn = document.getElementById('closeAddBtn');
     const topAddBtn = document.getElementById('topAddBtn');
@@ -649,8 +688,102 @@
       refreshGrid();
     });
 
-    // ===== 初始化 =====
+    // [JS-11] Savee 風格個人檔案彈窗 & 更換頭貼
+    const profileEditModal = document.getElementById('profileEditModal');
+    const closeProfileEditBtn = document.getElementById('closeProfileEditBtn');
+    const avatarFileInput = document.getElementById('avatarFileInput');
+    const bigAvatarImg = document.getElementById('bigAvatarImg');
+    const bigAvatarText = document.getElementById('bigAvatarText');
+    const displayProfileName = document.getElementById('displayProfileName');
+    const displayProfileHandle = document.getElementById('displayProfileHandle');
+    const displayProfileBio = document.getElementById('displayProfileBio');
+    const toggleEditFormBtn = document.getElementById('toggleEditFormBtn');
+    const profileEditForm = document.getElementById('profileEditForm');
+    const shareProfileBtn = document.getElementById('shareProfileBtn');
+
+    function getProfileMeta() {
+      try { return JSON.parse(localStorage.getItem('vvs_profile_meta') || '{}'); }
+      catch { return {}; }
+    }
+    function saveProfileMeta(meta) {
+      localStorage.setItem('vvs_profile_meta', JSON.stringify(meta));
+    }
+
+    function applyAvatarToUI() {
+      const user = Storage.getUser();
+      const meta = getProfileMeta();
+      const name = meta.name || user?.name || 'Sylvia';
+      const initial = name[0] || 'v';
+
+      displayProfileName.textContent = name;
+      displayProfileHandle.textContent = meta.handle || `@${name.toLowerCase().replace(/\s+/g, '')}`;
+      displayProfileBio.textContent = meta.bio || "Designer · vv's room";
+
+      if (meta.avatar) {
+        profileAvatar.innerHTML = `<img src="${meta.avatar}" alt="avatar" />`;
+        bigAvatarImg.src = meta.avatar;
+        bigAvatarImg.style.display = 'block';
+        bigAvatarText.style.display = 'none';
+      } else {
+        profileAvatar.textContent = initial;
+        bigAvatarImg.style.display = 'none';
+        bigAvatarText.style.display = 'block';
+        bigAvatarText.textContent = initial;
+      }
+    }
+
+    profileAvatar?.addEventListener('click', () => {
+      applyAvatarToUI();
+      profileEditModal.classList.add('active');
+    });
+    closeProfileEditBtn?.addEventListener('click', () => profileEditModal.classList.remove('active'));
+    profileEditModal?.addEventListener('click', (e) => {
+      if (e.target === profileEditModal) profileEditModal.classList.remove('active');
+    });
+
+    avatarFileInput?.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImage(file, 320, 0.78);
+        const meta = getProfileMeta();
+        meta.avatar = compressed;
+        saveProfileMeta(meta);
+        applyAvatarToUI();
+      } catch {
+        alert('頭貼上傳失敗，請換一張試試看');
+      }
+    });
+
+    toggleEditFormBtn?.addEventListener('click', () => {
+      const meta = getProfileMeta();
+      document.getElementById('editNameInput').value = meta.name || Storage.getUser()?.name || '';
+      document.getElementById('editHandleInput').value = meta.handle || '';
+      document.getElementById('editBioInput').value = meta.bio || '';
+      profileEditForm.classList.toggle('active');
+    });
+
+    profileEditForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const meta = getProfileMeta();
+      meta.name = document.getElementById('editNameInput').value.trim() || meta.name;
+      meta.handle = document.getElementById('editHandleInput').value.trim() || meta.handle;
+      meta.bio = document.getElementById('editBioInput').value.trim() || meta.bio;
+      saveProfileMeta(meta);
+      applyAvatarToUI();
+      profileEditForm.classList.remove('active');
+    });
+
+    shareProfileBtn?.addEventListener('click', () => {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href);
+        alert("已複製你的 vv's room 連結！");
+      }
+    });
+
+    // [JS-12] 初始化
     checkAuth();
+    applyAvatarToUI();
     const savedMood = Storage.getMood();
     if (savedMood) {
       pageTitle.textContent = savedMood.label;

@@ -504,3 +504,128 @@
   opacity: 0.85;
   margin-top: 4px;
 }
+/* ===== 頭貼圖片自適應 ===== */
+.profile-avatar {
+  overflow: hidden;
+  padding: 0;
+  cursor: pointer;
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ===== Savee 風格個人檔案彈窗 (Edit Profile) ===== */
+.profile-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 17, 17, 0.35);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 350;
+}
+
+.profile-sheet-backdrop.active {
+  display: flex;
+}
+
+.profile-sheet-card {
+  width: 100%;
+  max-width: 380px;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 20px;
+  padding: 24px 22px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14);
+  position: relative;
+}
+
+.profile-sheet-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.profile-big-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #111;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 600;
+  text-transform: uppercase;
+  overflow: hidden;
+  flex-shrink: 0;
+  cursor: pointer;
+  position: relative;
+}
+
+.profile-big-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.profile-info-text h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #111;
+}
+
+.profile-info-text .handle {
+  font-size: 13px;
+  color: #777;
+  margin-top: 2px;
+}
+
+.profile-info-text .bio {
+  font-size: 13px;
+  color: #444;
+  margin-top: 6px;
+}
+
+.profile-sheet-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.profile-edit-form {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.profile-edit-form.active {
+  display: flex;
+}
+
+.profile-edit-form input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 9999px;
+  border: 1px solid #e5e5e5;
+  background: #f6f6f6;
+  font-size: 14px;
+  outline: none;
+}
+
+.profile-edit-form input:focus {
+  border-color: #111;
+  background: #fff;
+}
