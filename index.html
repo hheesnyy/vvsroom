@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>vv's room</title>
   <!-- 拆檔後的 3 個 CSS -->
-  <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/components.css" />
-  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/base.css?v=2" />
+  <link rel="stylesheet" href="css/components.css?v=2" />
+  <link rel="stylesheet" href="css/layout.css?v=2" />
 </head>
 <body>
 
@@ -229,12 +229,12 @@
     const lightboxDeleteBtn = document.getElementById('lightboxDeleteBtn');
 
     // 預設示範卡片（當使用者還沒有上傳任何資料時顯示）
-    const DEFAULT_ITEMS = [
-      { id: 'demo-1', caption: '秋末', song: 'Mariah Carey — Last Kiss', color: '#1a1a1a', image: '' },
-      { id: 'demo-2', caption: '6:39', song: 'Frank Ocean — Close to You', color: '#e8e6e1', image: '' },
-      { id: 'demo-3', caption: "that means i'm free", song: 'Sade — Please Send Me Someone', color: '#2d2926', image: '' },
-      { id: 'demo-4', caption: "plus, if it's meant to be,", song: 'SZA — Open Arms', color: '#5a5d5c', image: '' },
-      { id: 'demo-5', caption: 'finals week or my final week', song: 'Ciara — Body Party', color: '#111111', image: '' }
+   const DEFAULT_ITEMS = [
+      { id: 'demo-1', caption: '秋末', song: 'Mariah Carey — Last Kiss', color: '#1a1a1a', image: '', height: 340 },
+      { id: 'demo-2', caption: '6:39', song: 'Frank Ocean — Close to You', color: '#e8e6e1', image: '', height: 240 },
+      { id: 'demo-3', caption: "that means i'm free", song: 'Sade — Please Send Me Someone', color: '#2d2926', image: '', height: 390 },
+      { id: 'demo-4', caption: "plus, if it's meant to be,", song: 'SZA — Open Arms', color: '#5a5d5c', image: '', height: 290 },
+      { id: 'demo-5', caption: 'finals week or my final week', song: 'Ciara — Body Party', color: '#111111', image: '', height: 360 }
     ];
 
     // 狀態
@@ -389,7 +389,7 @@
         card.className = 'grid-item';
         const mediaHTML = item.image
           ? `<img src="${item.image}" alt="${item.caption}" />`
-          : `<div style="height: 280px; background: ${item.color || '#1a1a1a'};"></div>`;
+          : `<div style="height: ${item.height || 280}px; background: ${item.color || '#1a1a1a'};"></div>`;
 
         card.innerHTML = `
           <button class="card-like-btn ${isLiked ? 'liked' : ''}" title="Save">${isLiked ? '♥' : '♡'}</button>
