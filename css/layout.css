@@ -284,3 +284,30 @@
   background: #f4f4f4;
   color: #111111;
 }
+/* 手機版 sub-header 與按鈕可點擊修正 */
+@media (max-width: 600px) {
+  .sub-header {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 14px 16px;
+    position: relative;
+    z-index: 20;
+  }
+
+  .tab-group {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .toolbar-icons {
+    margin-left: auto;
+    position: relative;
+    z-index: 25;
+  }
+
+  .icon-btn,
+  .tab-btn {
+    touch-action: manipulation;
+  }
+}
